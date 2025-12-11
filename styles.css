@@ -1,0 +1,19 @@
+table {
+    border-collapse: collapse;
+}
+
+table, td, th {
+    border: 1px solid black;
+    text-align: center;
+}
+
+th {
+    min-width: 100px;
+}
+
+form {
+    width: fit-content;
+    display: grid;
+    grid-template-columns: auto 200px;
+    gap: 16px 14px;
+}
