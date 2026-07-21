@@ -86,17 +86,48 @@ displayBooks(myLibrary);
 
 const formEntry = document.querySelector('#bookEntry');
 
+const titleField = document.querySelector('#title');
+const authorField = document.querySelector('#author');
+const pageCountField = document.querySelector('#pageCount');
+
 formEntry.addEventListener('submit', function(event) {
     
     event.preventDefault(); 
 
-    let titleField = document.querySelector('#title');
+    titleField.setCustomValidity('');
+
+    if (titleField.value.trim() === '') {
+        titleField.setCustomValidity('The book title must be filled!');
+        titleField.reportValidity();
+        return;
+    }
+
     const title = titleField.value;
 
-    let authorField = document.querySelector('#author');
+    authorField.setCustomValidity('');
+
+     if (authorField.value.trim() === '') {
+        authorField.setCustomValidity('The author name must be filled!');
+        authorField.reportValidity();
+        return;
+    }
+
     const author = authorField.value;
 
-    let pageCountField = document.querySelector('#pageCount');
+    pageCountField.setCustomValidity('');
+
+     if (pageCountField.value.trim() === '') {
+        pageCountField.setCustomValidity('The page count must be filled!');
+        pageCountField.reportValidity();
+        return;
+    }
+
+    if (isNaN(pageCountField.value)) {
+        pageCountField.setCustomValidity('Page count must be a number!');
+        pageCountField.reportValidity();
+        return;
+    }
+    
     const pageCount = pageCountField.value;
 
     const book = addBookToLibrary(title, author, pageCount);
